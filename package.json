@@ -1,9 +1,9 @@
 {
   "name": "@vfcoding/css-module-classname",
-  "version": "0.0.2",
-  "types": "dist/index.d.ts",
+  "version": "0.0.4",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "require": "./dist/index.cjs",
       "import": "./dist/index.mjs"
     }
