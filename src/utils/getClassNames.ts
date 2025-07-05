@@ -13,16 +13,27 @@ export const getClassNames = <K extends keyof CSSProperties>(
 
     if (!prop) return acc;
 
+    if (typeof prop === "boolean") {
+      classes.push(styles[name]);
+    }
+
     if (typeof prop === "string" || typeof prop === "number") {
-      classes.push(styles[`${name}-${prop}-xs`] ?? styles[`${name}-${prop}`]);
+      classes.push(
+        styles[`${prop}-xs`] ??
+          styles[`${name}-${prop}-xs`] ??
+          styles[`${prop}`] ??
+          styles[`${name}-${prop}`],
+      );
     }
 
     if (prop && typeof prop === "object") {
       Object.keys(prop).forEach((_breakpoint) => {
         const breakpoint = _breakpoint as Breakpoints;
         if (prop[breakpoint]) {
-          console.log(`${name}-${prop[breakpoint]}-${breakpoint}`);
-          classes.push(styles[`${name}-${prop[breakpoint]}-${breakpoint}`]);
+          classes.push(
+            styles[`${prop[breakpoint]}-${breakpoint}`] ??
+              styles[`${name}-${prop[breakpoint]}-${breakpoint}`],
+          );
         }
       });
     }
