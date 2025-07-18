@@ -1,12 +1,21 @@
-import { CSSProperties, ResponsiveProp } from "../types";
+import { CSSProperties, ResponsiveProp, CustomResponsiveProp } from "../types";
 import { buildResponsiveVarsAndClasses } from "./buildResponsiveVarsAndClasses";
 import { getClassNames } from "./getClassNames";
 import { camelToKebabCase } from "./camelToKebabCase";
 
+type PropClassesType<K extends keyof CSSProperties> = Record<
+  string,
+  CustomResponsiveProp | ResponsiveProp<K> | undefined
+>;
+type PropVarsType<K extends keyof CSSProperties> = Record<
+  string,
+  ResponsiveProp<K> | undefined
+>;
+
 export const buildClassName = <K extends keyof CSSProperties>(
   styles: Record<string, string>,
-  propsClasses?: Record<string, ResponsiveProp<K> | undefined>,
-  propsVars?: Record<string, ResponsiveProp<K> | undefined>,
+  propsClasses?: PropClassesType<K>,
+  propsVars?: PropVarsType<K>,
 ) => {
   const vars: Record<string, string | number> = {};
 
@@ -26,5 +35,18 @@ export const buildClassName = <K extends keyof CSSProperties>(
     });
   }
 
-  return { classes: classes.filter(Boolean), vars };
+  const finalClasses = classes.filter(Boolean);
+
+  return { classes: finalClasses.join(" "), vars };
 };
+
+export const bind =
+  (styles: Record<string, string>) =>
+  <K extends keyof CSSProperties>(
+    propsClasses?: PropClassesType<K>,
+    propsVars?: PropVarsType<K>,
+  ) =>
+    buildClassName(styles, propsClasses, propsVars);
+
+export const cx = (...args: (string | undefined | null)[]) =>
+  args.filter(Boolean).join(" ");

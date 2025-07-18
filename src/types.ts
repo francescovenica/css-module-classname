@@ -9,6 +9,10 @@ export type ResponsiveProp<K extends keyof CSSProperties> =
   | Partial<Record<Breakpoints, CSSProperties[K]>>
   | boolean;
 
+export type CustomResponsiveProp =
+  | Partial<Record<Breakpoints, string | number | boolean>>
+  | boolean;
+
 export interface ResolveResponsivePayload<K extends keyof CSSProperties> {
   vars: Record<string, CSSProperties[K]>;
   classes: string[];
