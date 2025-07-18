@@ -1,6 +1,6 @@
 {
   "name": "@vfcoding/css-module-classname",
-  "version": "0.0.5-alpha.1.0",
+  "version": "0.0.5-alpha.1.01.0",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
