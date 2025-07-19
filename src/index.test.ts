@@ -111,6 +111,7 @@ describe("bind", () => {
     it("return a string from an array of string", () => {
       const binded = bind(style);
       const result = binded.cx(
+        "class-0",
         "class-1",
         null,
         "class-2",
@@ -123,7 +124,7 @@ describe("bind", () => {
       );
 
       expect(result).toMatchInlineSnapshot(
-        `"_class-1 _class-2 _class-3 _foo _array-1 _array-2"`,
+        `"class-0 _class-1 _class-2 _class-3 _foo _array-1 _array-2"`,
       );
     });
   });

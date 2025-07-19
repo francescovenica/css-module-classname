@@ -1,4 +1,4 @@
-import { CSSProperties, ResponsiveProp, CustomResponsiveProp } from "../types";
+import { CSSProperties } from "../types";
 import { buildResponsiveVarsAndClasses } from "./buildResponsiveVarsAndClasses";
 import { getClassNames } from "./getClassNames";
 import { camelToKebabCase } from "./camelToKebabCase";
@@ -71,7 +71,11 @@ export const bindedCx =
       if (!item) continue;
 
       if (typeof item === "string") {
-        classes.push(styles[item]);
+        if (styles[item]) {
+          classes.push(styles[item]);
+        } else {
+          classes.push(item);
+        }
       } else if (Array.isArray(item)) {
         classes.push(item.map((key) => styles[key]).join(" "));
       } else if (typeof item === "object") {
