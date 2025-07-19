@@ -48,7 +48,6 @@ export const cx = (...args: CxArgs) => {
 
       for (let k = 0; k < keys.length; k++) {
         const key = keys[k];
-        console.log(key, item[key]);
 
         if (item[key] === true) {
           classes.push(key);
@@ -83,7 +82,6 @@ export const bindedCx =
 
         for (let k = 0; k < keys.length; k++) {
           const key = keys[k];
-          console.log(key, item[key]);
 
           if (item[key] === true) {
             classes.push(styles[key]);
