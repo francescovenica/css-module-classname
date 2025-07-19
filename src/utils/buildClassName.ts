@@ -2,15 +2,7 @@ import { CSSProperties, ResponsiveProp, CustomResponsiveProp } from "../types";
 import { buildResponsiveVarsAndClasses } from "./buildResponsiveVarsAndClasses";
 import { getClassNames } from "./getClassNames";
 import { camelToKebabCase } from "./camelToKebabCase";
-
-type PropClassesType<K extends keyof CSSProperties> = Record<
-  string,
-  CustomResponsiveProp | ResponsiveProp<K> | undefined
->;
-type PropVarsType<K extends keyof CSSProperties> = Record<
-  string,
-  ResponsiveProp<K> | undefined
->;
+import { CxArgs, PropClassesType, PropVarsType } from "./types";
 
 export const buildClassName = <K extends keyof CSSProperties>(
   styles: Record<string, string>,
@@ -40,13 +32,71 @@ export const buildClassName = <K extends keyof CSSProperties>(
   return { classes: finalClasses.join(" "), vars };
 };
 
-export const bind =
-  (styles: Record<string, string>) =>
-  <K extends keyof CSSProperties>(
-    propsClasses?: PropClassesType<K>,
-    propsVars?: PropVarsType<K>,
-  ) =>
-    buildClassName(styles, propsClasses, propsVars);
+export const cx = (...args: CxArgs) => {
+  const classes = [];
+  for (let i = 0; i < args.length; i++) {
+    const item = args[i];
 
-export const cx = (...args: (string | undefined | null)[]) =>
-  args.filter(Boolean).join(" ");
+    if (!item) continue;
+
+    if (typeof item === "string") {
+      classes.push(item);
+    } else if (Array.isArray(item)) {
+      classes.push(item.join(" "));
+    } else if (typeof item === "object") {
+      const keys = Object.keys(item);
+
+      for (let k = 0; k < keys.length; k++) {
+        const key = keys[k];
+        console.log(key, item[key]);
+
+        if (item[key] === true) {
+          classes.push(key);
+        }
+      }
+    }
+  }
+
+  return classes.filter(Boolean).join(" ");
+};
+
+export const bindedCx =
+  (styles: Record<string, string | boolean>) =>
+  (...args: CxArgs) => {
+    const classes = [];
+
+    for (let i = 0; i < args.length; i++) {
+      const item = args[i];
+
+      if (!item) continue;
+
+      if (typeof item === "string") {
+        classes.push(styles[item]);
+      } else if (Array.isArray(item)) {
+        classes.push(item.map((key) => styles[key]).join(" "));
+      } else if (typeof item === "object") {
+        const keys = Object.keys(item);
+
+        for (let k = 0; k < keys.length; k++) {
+          const key = keys[k];
+          console.log(key, item[key]);
+
+          if (item[key] === true) {
+            classes.push(styles[key]);
+          }
+        }
+      }
+    }
+
+    return classes.filter(Boolean).join(" ");
+  };
+
+export const bind = (styles: Record<string, string>) => {
+  return {
+    buildClassName: <K extends keyof CSSProperties>(
+      propsClasses?: PropClassesType<K>,
+      propsVars?: PropVarsType<K>,
+    ) => buildClassName(styles, propsClasses, propsVars),
+    cx: bindedCx(styles),
+  };
+};
