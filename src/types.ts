@@ -6,7 +6,12 @@ export type Breakpoints = "xs" | "sm" | "md" | "lg" | "xl";
 
 export type ResponsiveProp<K extends keyof CSSProperties> =
   | CSSProperties[K]
-  | Partial<Record<Breakpoints, CSSProperties[K]>>;
+  | Partial<Record<Breakpoints, CSSProperties[K]>>
+  | boolean;
+
+export type CustomResponsiveProp<T = string | number | boolean> =
+  | Partial<Record<Breakpoints, T>>
+  | T;
 
 export type CustomResponsiveProp<T = string | number | boolean> =
   | Partial<Record<Breakpoints, T>>

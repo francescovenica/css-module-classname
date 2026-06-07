@@ -1,3 +1,3 @@
-export { ResponsiveProp, CSSProperties, Breakpoints } from "./types";
-export { buildClassName } from "./utils/buildClassName";
+export { ResponsiveProp, CSSProperties, Breakpoints, CustomResponsiveProp } from "./types";
+export { buildClassName, bind, cx } from "./utils/buildClassName";
 
